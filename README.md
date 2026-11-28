@@ -1,6 +1,6 @@
 # declaude
 
-An Agent Skill (+ read-only forensic scanner) that audits codebases and local agent configs touched by Claude — finding silent overrides, self-invented rules, cross-agent instruction contamination, hidden permission denials, ML training bottlenecks, deceptive tests, and leaked secrets, then surgically fixing them with your approval.
+An Agent Skill and read-only forensic scanner that audits codebases and local agent configs touched by Claude. It finds silent overrides, self-invented rules, cross-agent instruction contamination, hidden permission denials, ML training bottlenecks, deceptive tests, and leaked secrets, then surgically fixes them with your approval.
 
 > **Important: Do NOT run this skill with Claude.**
 > Run it with **Google Gemini Neon**, **OpenAI Codex**, or an **open-weight model** (DeepSeek, Qwen, GLM, Llama) so you aren't asking the same model family to audit its own overrides and self-created rules.
@@ -68,9 +68,9 @@ python3 scripts/scan.py . --weeks 4 --format json
 
 ## Safety Guarantees
 
-- **`scripts/scan.py` is 100% read-only** — it never modifies, deletes, or uploads any file, and automatically redacts matched secrets before printing.
-- **No blind deletions** — `SKILL.md` instructs the auditor model to present exact `file:line`, commit SHAs, and diffs ranked by severity (`CRITICAL`, `HIGH`, `MEDIUM`, `INFO`) and wait for your approval before making surgical edits.
-- **False-positive discipline** — separates genuine security/engineering guardrails and ordinary bugs from unrequested overrides and spec-vs-code divergence.
+- **`scripts/scan.py` is 100% read-only**: it never modifies, deletes, or uploads any file, and automatically redacts matched secrets before printing.
+- **No blind deletions**: `SKILL.md` instructs the auditor model to present exact `file:line`, commit SHAs, and diffs ranked by severity (`CRITICAL`, `HIGH`, `MEDIUM`, `INFO`) and wait for your approval before making surgical edits.
+- **False-positive discipline**: separates genuine security/engineering guardrails and ordinary bugs from unrequested overrides and spec-vs-code divergence.
 
 ## Repository Layout
 
