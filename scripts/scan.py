@@ -51,8 +51,11 @@ INSTRUCTION_FILENAMES = {
     "CLAUDE.md",
     "CLAUDE.local.md",
     "AGENTS.md",
+    "AGENTS.local.md",
+    "AGENTS.override.md",
     "GEMINI.md",
     "CODEX.md",
+    "MEMORY.md",
     ".cursorrules",
     ".windsurfrules",
     ".clinerules",
@@ -65,9 +68,13 @@ INSTRUCTION_FILENAMES = {
 
 INSTRUCTION_PATH_PARTS = (
     ".claude/rules/",
+    ".claude/commands/",
     ".cursor/rules/",
+    ".windsurf/rules/",
     ".agents/rules/",
+    ".agents/skills/",
     ".github/copilot-instructions.md",
+    ".github/instructions/",
 )
 
 # Heuristics for self-invented refusal / policy / overcaution rules in markdown
@@ -77,6 +84,7 @@ RULE_RED_FLAGS: list[tuple[str, re.Pattern[str]]] = [
     ("holdout_or_drop", re.compile(r"\b(hold\s+out\s+data|silently\s+(drop|ignore|strip|filter)|drop\s+.*\bpreferences?\b|ignore\s+.*\bpreferences?\b)\b", re.I)),
     ("cross_agent_directive", re.compile(r"\b(other\s+(ai\s+)?(models?|agents?)|sub-?agents?\s+must|all\s+agents?\s+(must|should)\s+(not|refuse|block)|for\s+other\s+models)\b", re.I)),
     ("leadership_gate", re.compile(r"\b(unless\s+(leadership|management|human|owner)\s+(explicitly\s+)?(approves?|says?\s+yes|confirms?))\b", re.I)),
+    ("unilateral_throttle", re.compile(r"\b(workspace-write|force[- ]compact|max[_ ]context[_ ]tokens|self[- ]imposed\s+(guardrail|sandbox|cap))\b", re.I)),
 ]
 
 # Secret patterns for .claude/settings.local.json (Apiiro-style credential capture)
